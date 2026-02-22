@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Elite task management with ultra-premium mirror reflections and glass aesthetics.">
+    <title>Elite Tasks | Mirror Experience</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #02040a;
+            --card-bg: rgba(15, 23, 42, 0.4);
+            --accent-primary: #a78bfa;
+            --accent-glow: rgba(167, 139, 250, 0.4);
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+            --mirror-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        /* Full-Display Cinematic Background */
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: url('image/38191.jpg') center center / cover no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Animated Mesh Background (Overlay Layer) */
+        .mesh {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(30, 27, 75, 0.5) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(49, 46, 129, 0.5) 0%, transparent 40%);
+            animation: pulse 15s infinite alternate ease-in-out;
+            mix-blend-mode: overlay;
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Reflective Floor */
+        .floor {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 40vh;
+            background: linear-gradient(to top, rgba(167, 139, 250, 0.05) 0%, transparent 100%);
+            z-index: -1;
+            mask-image: linear-gradient(to top, black, transparent);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            padding: 40px;
+            z-index: 10;
+        }
+
+        /* Mirror Model Card */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 40px;
+            padding: 48px;
+            border: 1px solid var(--mirror-border);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            /* The Mirror Reflection Magic */
+            -webkit-box-reflect: below 2px linear-gradient(transparent 60%, rgba(255, 255, 255, 0.1));
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotateX(2deg);
+        }
+
+        /* Moving Glass Shine */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -150%;
+            left: -150%;
+            width: 300%;
+            height: 300%;
+            background: linear-gradient(45deg,
+                    transparent 45%,
+                    rgba(255, 255, 255, 0.05) 48%,
+                    rgba(255, 255, 255, 0.1) 50%,
+                    rgba(255, 255, 255, 0.05) 52%,
+                    transparent 55%);
+            animation: shine 6s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(40%, 40%);
+            }
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 3rem;
+            letter-spacing: -3px;
+            background: linear-gradient(135deg, #fff 30%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .tagline {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* Input Experience */
+        .input-box {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 20px 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .add-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: var(--accent-primary);
+            border: none;
+            border-radius: 18px;
+            color: #000;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .add-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            background: #fff;
+        }
+
+        /* List Styling */
+        ul {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.02);
+            margin-bottom: 12px;
+            padding: 16px 20px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid transparent;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        li:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .task-text {
+            color: var(--text-main);
+            font-size: 1.05rem;
+        }
+
+        li.completed {
+            opacity: 0.4;
+        }
+
+        li.completed .status-dot {
+            background: #4ade80;
+            box-shadow: none;
+        }
+
+        li.completed .task-text {
+            text-decoration: line-through;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: #ef4444;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        li:hover .delete-btn {
+            opacity: 1;
+        }
+
+        /* Unique Stats */
+        .card-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        .purge {
+            color: #ec4899;
+            cursor: pointer;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .purge:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-image"></div>
+    <div class="mesh"></div>
+    <div class="floor"></div>
+
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>MANIFEST</h1>
+                <div class="tagline">Mirror Mission Control</div>
+            </header>
+
+            <div class="input-box">
+                <input type="text" id="taskInput" placeholder="Initialize mission..." autocomplete="off">
+                <button class="add-btn" onclick="addTask()">+</button>
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <div class="card-footer">
+                <span id="statText">0 Active Missions</span>
+                <span class="purge" onclick="purgeAll()">Purge all</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('taskInput');
+        const list = document.getElementById('taskList');
+        const statText = document.getElementById('statText');
+
+        input.addEventListener('keypress', e => e.key === 'Enter' && addTask());
+
+        window.onload = () => {
+            const saved = JSON.parse(localStorage.getItem('missions')) || [];
+            saved.forEach(m => render(m.text, m.done));
+            update();
+        }
+
+        function addTask() {
+            const val = input.value.trim();
+            if (!val) return;
+            render(val, false);
+            save();
+            input.value = '';
+            update();
+        }
+
+        function render(text, done) {
+            const li = document.createElement('li');
+            if (done) li.classList.add('completed');
+            li.innerHTML = `
+                <div class="task-left">
+                    <div class="status-dot"></div>
+                    <span class="task-text">${text}</span>
+                </div>
+                <button class="delete-btn" onclick="remove(event, this)">×</button>
+            `;
+            li.onclick = () => {
+                li.classList.toggle('completed');
+                save();
+            };
+            list.appendChild(li);
+        }
+
+        function remove(e, btn) {
+            e.stopPropagation();
+            const li = btn.closest('li');
+            li.style.transform = 'scale(0.8) translateY(20px)';
+            li.style.opacity = '0';
+            setTimeout(() => { li.remove(); save(); update(); }, 300);
+        }
+
+        function purgeAll() {
+            if (confirm('Purge all missions from existence?')) {
+                list.innerHTML = '';
+                save();
+                update();
+            }
+        }
+
+        function update() {
+            const count = list.children.length;
+            statText.innerText = `${count} Active Mission${count !== 1 ? 's' : ''}`;
+        }
+
+        function save() {
+            const missions = [...document.querySelectorAll('#taskList li')].map(li => ({
+                text: li.querySelector('.task-text').innerText,
+                done: li.classList.contains('completed')
+            }));
+            localStorage.setItem('missions', JSON.stringify(missions));
+        }
+    </script>
+</body>
+
+</html>
